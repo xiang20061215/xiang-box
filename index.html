@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>__APP_NAME__</title>
+<link rel="stylesheet" href="/framework7-bundle.min.css?v=20261220j">
+<link rel="stylesheet" href="/send.css?v=20261220j">
+<link rel="stylesheet" href="/features.css?v=20261220j">
+<link rel="stylesheet" href="/app.css?v=20261220j">
+<link rel="stylesheet" href="/extras.css?v=20261220j">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#007aff">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="传文件">
+<script>window.__APP_NAME__="__APP_NAME__";window.__OWNER_NAME__="__OWNER_NAME__";</script>
+</head>
+<body>
+<div id="app" class="ios">
+ <div class="view view-main">
+  <div class="page">
+   <div class="navbar navbar-large app-navbar">
+     <div class="navbar-bg"></div>
+     <div class="navbar-inner">
+       <div class="left"><img class="avatar" src="/icon-192.png" alt="" aria-hidden="true"></div>
+       <div class="title" id="appTitleSmall">首页</div>
+       <div class="right"><a class="btn ext-link" href="__EXT_LINK_URL__" target="_blank" rel="noopener" hidden>__EXT_LINK_LABEL__</a></div>
+       <div class="title-large"><div class="title-large-text" id="appTitle">首页</div></div>
+     </div>
+   </div>
+   <div class="page-content app-content">
+<main class="wrap">
+
+  <section id="homeCard">
+    <div class="bento">
+      <button type="button" class="bento-tile b-hello" data-go="transfer">
+        <span class="b-hello-hi" id="homeGreet">你好</span>
+        <span class="b-hello-date" id="homeDate"></span>
+        <span class="b-hello-sub" id="homePeer">正在看另一台设备在不在…</span>
+      </button>
+      <button type="button" class="bento-tile b-transfer" data-go="transfer">
+        <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v13M7 4L3.5 7.5M7 4l3.5 3.5M17 20V7M17 20l3.5-3.5M17 20l-3.5-3.5"/></svg></span>
+        <span class="b-name">传文件</span>
+        <span class="b-sub" id="homeTransferSub">手机电脑互传 · 最大 10GB</span>
+      </button>
+      <button type="button" class="bento-tile b-drive" data-go="drive">
+        <span class="b-name">网盘</span>
+        <span class="b-big" id="homeDriveBig">—</span>
+        <span class="b-bar"><span class="b-bar-fill" id="homeDriveFill"></span></span>
+        <span class="b-sub" id="homeDriveSub">点开登录查看容量</span>
+      </button>
+      <button type="button" class="bento-tile b-album" data-go="album">
+        <span class="b-name">相册</span>
+        <span class="b-thumbs" id="homeThumbs"><span class="b-sub">登录网盘后显示最近照片</span></span>
+      </button>
+      <button type="button" class="bento-tile b-clip" data-go="clip">
+        <span class="b-name">剪贴板</span>
+        <span class="b-clip-text" id="homeClip">最近同步的文字会显示在这</span>
+      </button>
+      <button type="button" class="bento-tile b-music" data-go="music">
+        <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg></span>
+        <span class="b-name">音乐</span>
+        <span class="b-sub" id="homeMusic">网盘里的歌</span>
+      </button>
+      <button type="button" class="bento-tile b-ai" data-go="ai">
+        <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 4.6L18 9l-4.3 1.4L12 15l-1.7-4.6L6 9l4.3-1.4z"/></svg></span>
+        <span class="b-name">模型</span>
+        <span class="b-sub">DeepSeek / Gemini</span>
+      </button>
+      <button type="button" class="bento-tile b-remote" data-go="remote">
+        <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16"/></svg></span>
+        <span class="b-name">远程下载</span>
+        <span class="b-sub">贴链接服务器先下</span>
+      </button>
+      <button type="button" class="bento-tile b-tool" data-go="toolbox">
+        <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></span>
+        <span class="b-name">工具箱</span>
+        <span class="b-sub">二维码 · 压缩 · 短链</span>
+      </button>
+      <button type="button" class="bento-tile b-status" data-go="status">
+        <span class="b-name">状态</span>
+        <span class="b-status-dots" id="homeStatusDots"><span class="b-sub">点开看各站活没活</span></span>
+        <span class="b-sub" id="homeStatusSub">留言板 · 本服务器</span>
+      </button>
+      <button type="button" class="bento-tile b-vault" data-go="vault">
+        <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4"/></svg></span>
+        <span class="b-name">密码库</span>
+        <span class="b-sub">本地加密 · 服务器只存密文</span>
+      </button>
+      <button type="button" class="bento-tile b-game" data-go="game">
+        <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="9" rx="4.5"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="16" cy="11.5" r=".6" fill="currentColor"/><circle cx="18.5" cy="14" r=".6" fill="currentColor"/></svg></span>
+        <span class="b-name">游戏房</span>
+        <span class="b-sub">你画我猜 · 转盘 · 投票</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="card" id="transferCard" hidden>
+    <div class="mode-row">
+      <span class="badge waiting" id="modeBadge">等待另一台设备</span>
+      <span class="mode-note" id="modeNote">正在连接…</span>
+    </div>
+    <p class="status" id="pairStatus" role="status"></p>
+
+    <div class="drop" id="dropZone" tabindex="0" role="button" aria-label="选择要发送的文件">
+      <div class="drop-title">点这里选文件</div>
+      <div class="drop-sub" id="dropSub">电脑上也可以把文件拖进来 · 单个文件最大 10GB · 可多选</div>
+      <input type="file" id="fileInput" multiple hidden>
+    </div>
+
+    <div class="text-row">
+      <textarea id="textInput" rows="2" maxlength="8000" placeholder="也可以传一段文字，比如链接或验证码"></textarea>
+      <button class="btn primary" id="sendTextBtn" type="button">发送文字</button>
+    </div>
+
+    <div id="resumeList" class="transfer-list"></div>
+    <div id="transferList" class="transfer-list"></div>
+    <div id="messageList" class="message-list"></div>
+    <p class="status" id="transferStatus" role="status"></p>
+    <details class="fold"><summary>使用说明</summary><p class="hint">另一台没打开也能先发：文件会先存到服务器，另一台打开这个页面就自动下载，传完你可以关页面；离线文件保留 24 小时，下载后自动删除。两台都开着时优先直连，直连失败自动改走服务器中转（边传边下）。单个最大 10GB，还要看服务器剩余空间。中断了也没事：中转/离线/网盘都支持断点续传，24 小时内回来重新选同一个文件接着传，下载会自动接着下。</p>
+    <p class="hint" id="installHint" hidden></p>
+    <p class="hint">这个链接不要发给别人，打开链接的设备会直接和你配对，也能收到离线文件。网盘有密码保护，单独在「网盘」页签里。</p></details>
+  </section>
+
+  <section class="card drive-card" id="driveCard" hidden>
+    <div id="driveAuth" class="drive-login">
+      <div class="drive-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.2 8.6 4.5 4.5 0 0 0 7 18z"/><path d="M12 12v6m0-6-2 2m2-2 2 2"/></svg></div>
+      <div class="drive-login-title">__APP_NAME__ 网盘</div>
+      <p class="status drive-login-hint" id="driveAuthHint">正在检查网盘…</p>
+      <div class="drive-form">
+        <input type="password" id="drivePassword" placeholder="网盘密码（至少 6 位）" autocomplete="current-password">
+        <input type="password" id="drivePassword2" placeholder="再输一次确认" autocomplete="new-password" hidden>
+        <button class="btn primary big drive-login-btn" id="driveAuthBtn" type="button">登录网盘</button>
+      </div>
+      <p class="hint drive-login-note">文件长期保存，只有输对密码才能看 · 登录一次保持 30 天</p>
+    </div>
+
+    <div id="driveMain" hidden>
+      <div class="drive-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input type="search" id="driveSearch" placeholder="搜索文件" aria-label="搜索网盘文件">
+      </div>
+
+      <div class="drive-storage">
+        <div class="drive-storage-top">
+          <span class="drive-storage-name">私人网盘</span>
+          <span class="drive-storage-count" id="driveCountText"></span>
+        </div>
+        <div class="bar drive-storage-bar"><div class="bar-fill" id="driveUsageFill"></div></div>
+        <div class="drive-storage-meta" id="driveUsageText"></div>
+      </div>
+
+      <div class="drive-cats" id="driveCats" role="tablist" aria-label="文件分类">
+        <button type="button" class="drive-cat active" data-cat="all"><span class="cat-ico c-all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>全部</button>
+        <button type="button" class="drive-cat" data-cat="image"><span class="cat-ico c-image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m5 17 4.5-4 3 2.5L16 12l3 3"/></svg></span>图片</button>
+        <button type="button" class="drive-cat" data-cat="video"><span class="cat-ico c-video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="m10.5 9.5 5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg></span>视频</button>
+        <button type="button" class="drive-cat" data-cat="doc"><span class="cat-ico c-doc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span>文档</button>
+        <button type="button" class="drive-cat" data-cat="audio"><span class="cat-ico c-audio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg></span>音频</button>
+        <button type="button" class="drive-cat" data-cat="other"><span class="cat-ico c-other"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span>其他</button>
+      </div>
+
+      <nav class="breadcrumb drive-crumbs" id="driveBreadcrumb" aria-label="当前文件夹"></nav>
+      <div class="drive-toolbar2">
+        <select id="driveSort" class="drive-sort" aria-label="排序方式">
+          <option value="date">按时间</option>
+          <option value="size">按大小</option>
+          <option value="name">按名字</option>
+        </select>
+        <div class="drive-seg" role="group" aria-label="视图切换">
+          <button type="button" id="driveViewListBtn" class="active">列表</button>
+          <button type="button" id="driveViewGridBtn">宫格</button>
+        </div>
+        <button class="drive-tool-btn" id="driveNewFolderBtn" type="button">新建文件夹</button>
+        <button class="drive-tool-btn" id="driveSelectBtn" type="button">多选</button>
+      </div>
+
+      <div id="driveResumeList" class="transfer-list"></div>
+      <p class="status" id="driveStatus" role="status"></p>
+      <div id="driveList" class="drive-files"></div>
+
+      <div class="drive-tools">
+        <button class="btn" id="driveRefreshBtn" type="button">刷新列表</button>
+        <button class="btn" id="driveChangePwBtn" type="button">修改密码</button>
+        <button class="btn" id="driveLogoutBtn" type="button">退出登录</button>
+      </div>
+      <div class="drive-form" id="driveChangePwForm" hidden>
+        <input type="password" id="driveOldPw" placeholder="旧密码" autocomplete="current-password">
+        <input type="password" id="driveNewPw" placeholder="新密码（至少 6 位）" autocomplete="new-password">
+        <button class="btn primary" id="driveChangePwSubmit" type="button">确认修改</button>
+      </div>
+
+      <div class="drop drive-drop-hidden" id="driveDropZone" tabindex="0" role="button" aria-label="选择要上传到网盘的文件" hidden>
+        <input type="file" id="driveFileInput" multiple hidden>
+      </div>
+
+      <div id="driveUploadList" class="drive-transfer"></div>
+
+      <div class="drive-fab-wrap" id="driveFabWrap">
+        <div class="drive-fab-menu" id="driveFabMenu" hidden>
+          <button type="button" id="driveFabUpload">上传文件</button>
+          <button type="button" id="driveFabFolder">新建文件夹</button>
+        </div>
+        <button type="button" class="drive-fab" id="driveFab" aria-label="上传或新建">＋</button>
+      </div>
+
+      <div class="drive-selbar" id="driveSelBar" hidden>
+        <span class="drive-selcount" id="driveSelCount">已选 0 项</span>
+        <button type="button" id="driveZipBtn">打包下载</button>
+        <button type="button" id="driveSelMoveBtn">移动</button>
+        <button type="button" class="danger" id="driveSelDelBtn">删除</button>
+        <button type="button" id="driveSelCancelBtn">取消</button>
+      </div>
+
+      <div class="drive-sheet-wrap" id="driveSheetWrap" hidden>
+        <div class="drive-sheet-backdrop" id="driveSheetBackdrop"></div>
+        <div class="drive-sheet" role="dialog" aria-modal="true">
+          <div class="more-grab"></div>
+          <div class="drive-sheet-title" id="driveSheetTitle"></div>
+          <div class="drive-sheet-actions" id="driveSheetActions"></div>
+          <button type="button" class="drive-sheet-cancel" id="driveSheetCancel">取消</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card feat-card" id="feat-remote" hidden>
+    <h2 class="feat-title">远程下载</h2>
+    <p class="hint">把 GitHub 或国外直链贴进来，服务器在新加坡先下好存进网盘「远程下载」文件夹，你再慢慢拉。不用开 VPN 守着。需要先登录网盘。</p>
+    <div class="feat-row sticky-top">
+      <input type="url" id="remoteUrl" placeholder="贴下载链接 https://…" inputmode="url">
+      <button class="btn primary" id="remoteStartBtn" type="button">开始下载</button>
+    </div>
+    <p class="status" id="remoteStatus" role="status"></p>
+    <div id="remoteList" class="transfer-list"></div>
+    <div class="drive-tools"><button class="btn" id="remoteClearBtn" type="button">清理已完成记录</button></div>
+  </section>
+
+  <section class="card feat-card" id="feat-toolbox" hidden>
+    <h2 class="feat-title">工具箱</h2>
+    <div class="tool-grid" id="toolGrid"><button type="button" class="tool-tile active" data-tool="qr"><span class="cat-ico c-all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h3v3h-3zM20 14v.01M14 20v.01M20 20v.01"/></svg></span>二维码</button><button type="button" class="tool-tile" data-tool="img"><span class="cat-ico c-image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM9 10a1.6 1.6 0 1 0 .01 0M5 17l4.5-4 3 2.5L16 12l3 3"/></svg></span>图片压缩</button><button type="button" class="tool-tile" data-tool="pdf"><span class="cat-ico c-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 13h5M10 17h5"/></svg></span>PDF</button><button type="button" class="tool-tile" data-tool="burn"><span class="cat-ico c-video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M5 12H2m20 0h-3M7 7l-2-2m14 14-2-2M17 7l2-2M7 17l-2 2"/></svg></span>临时文本</button><button type="button" class="tool-tile" data-tool="short"><span class="cat-ico c-doc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7L12.5 18.5"/></svg></span>短链接</button></div>
+    <div class="tool-panel" data-tool-panel="qr"><h3 class="feat-sub">二维码生成</h3>
+    <div class="feat-row">
+      <input type="text" id="qrText" placeholder="输入文字或链接">
+      <button class="btn primary" id="qrBtn" type="button">生成</button>
+    </div>
+    <div id="qrOut" class="qr-out"></div>
+    </div><div class="tool-panel" data-tool-panel="img" hidden><h3 class="feat-sub">图片压缩 / 转格式</h3>
+    <p class="hint">在本机浏览器里处理，图片不上传服务器。</p>
+    <input type="file" id="imgFile" accept="image/*">
+    <div class="feat-row">
+      <label>质量 <input type="range" id="imgQuality" min="10" max="100" value="80"></label>
+      <label>最长边 <input type="number" id="imgMaxSide" placeholder="不限制" min="100" step="100"></label>
+      <select id="imgFormat" aria-label="输出格式">
+        <option value="image/jpeg">JPG</option>
+        <option value="image/png">PNG</option>
+        <option value="image/webp">WebP</option>
+      </select>
+      <button class="btn primary" id="imgBtn" type="button">处理并下载</button>
+    </div>
+    <p class="status" id="imgStatus" role="status"></p>
+    </div><div class="tool-panel" data-tool-panel="pdf" hidden><h3 class="feat-sub">PDF 工具</h3>
+    <p class="hint">合并、拆分、旋转、压缩都在本机浏览器里处理（pdf-lib），文件不上传服务器。加密的 PDF 打不开。</p>
+    <div class="feat-row">
+      <input type="file" id="pdfMergeFiles" accept="application/pdf" multiple>
+      <button class="btn primary" id="pdfMergeBtn" type="button">合并多个 PDF</button>
+    </div>
+    <div class="feat-row">
+      <input type="file" id="pdfFile" accept="application/pdf">
+      <button class="btn" id="pdfInfoBtn" type="button">看页数</button>
+    </div>
+    <div class="feat-row">
+      <input type="text" id="pdfRange" placeholder="页码范围，如 1-3,5（拆分/旋转用，空=全部）">
+    </div>
+    <div class="feat-row">
+      <button class="btn" id="pdfSplitBtn" type="button">拆分提取</button>
+      <button class="btn" id="pdfRotateBtn" type="button">旋转 90°</button>
+      <button class="btn" id="pdfCompressBtn" type="button">压缩重存</button>
+      <button class="btn" id="pdfToImgBtn" type="button">转图片</button>
+    </div>
+    <div class="feat-row">
+      <input type="file" id="pdfImgs" accept="image/*" multiple>
+      <button class="btn" id="pdfMakeBtn" type="button">图片合成 PDF</button>
+    </div>
+    <p class="status" id="pdfStatus" role="status"></p>
+    <div id="pdfOut" class="transfer-list"></div>
+    </div><div class="tool-panel" data-tool-panel="burn" hidden><h3 class="feat-sub">临时文字（阅后即焚）</h3>
+    <textarea id="burnText" rows="3" placeholder="要分享的文字，比如账号、验证码"></textarea>
+    <div class="feat-row">
+      <select id="burnExpiry" aria-label="有效期">
+        <option value="1">1 小时</option>
+        <option value="24" selected>24 小时</option>
+        <option value="168">7 天</option>
+      </select>
+      <label class="check-label"><input type="checkbox" id="burnOnce" checked> 阅后即焚</label>
+      <button class="btn primary" id="burnBtn" type="button">生成链接</button>
+    </div>
+    <p class="status" id="burnStatus" role="status"></p>
+    </div><div class="tool-panel" data-tool-panel="short" hidden><h3 class="feat-sub">短链接</h3>
+    <div class="feat-row">
+      <input type="url" id="shortUrl" placeholder="长链接 https://…" inputmode="url">
+      <select id="shortExpiry" aria-label="短链接有效期">
+        <option value="0">永久</option>
+        <option value="7">7 天</option>
+        <option value="30">30 天</option>
+      </select>
+      <button class="btn primary" id="shortBtn" type="button">生成短链</button>
+    </div>
+    <p class="status" id="shortStatus" role="status"></p>
+    <div id="shortList" class="transfer-list"></div></div>
+  </section>
+
+  <section class="card feat-card" id="feat-clip" hidden>
+    <h2 class="feat-title">剪贴板同步</h2>
+    <p class="hint">手机复制一段话发到这里，电脑打开点一下就复制。最近 50 条。网盘设了密码时要先登录网盘才能看。</p>
+    <div class="sticky-top clip-sticky"><textarea id="clipText" rows="3" placeholder="贴要同步的文字"></textarea>
+    <div class="feat-row">
+      <button class="btn" id="clipPasteBtn" type="button">读我的剪贴板</button>
+      <button class="btn primary" id="clipAddBtn" type="button">发送</button>
+      <button class="btn" id="clipClearBtn" type="button">清空</button>
+    </div>
+    <p class="status" id="clipStatus" role="status"></p></div>
+    <div id="clipList" class="transfer-list"></div>
+  </section>
+
+  <section class="card feat-card" id="feat-album" hidden>
+    <h2 class="feat-title">相册</h2>
+    <p class="hint">网盘里的图片按月份排。上传的照片存进「相册」文件夹，同名同大小会自动跳过。需要先登录网盘。</p>
+    <div class="feat-row sticky-top">
+      <input type="file" id="albumInput" accept="image/*" multiple>
+      <button class="btn primary" id="albumUploadBtn" type="button">上传照片</button>
+    </div>
+    <div class="feat-row album-tools">
+      <input type="search" id="albumSearch" placeholder="搜照片名字">
+      <button class="btn" id="albumFavBtn" type="button">只看收藏</button>
+      <button class="btn" id="albumPlayBtn" type="button">幻灯片</button>
+    </div>
+    <div class="album-chips" id="albumChips"></div>
+    <p class="status" id="albumStatus" role="status"></p>
+    <div id="albumGrid"></div>
+  </section>
+
+  <section class="card feat-card" id="feat-music" hidden>
+    <h2 class="feat-title">音乐</h2>
+    <p class="hint">网盘里的音频都能播，上传的歌存进「音乐」文件夹。需要先登录网盘。</p>
+    <div class="feat-row sticky-top">
+      <input type="file" id="musicInput" accept="audio/*" multiple>
+      <button class="btn primary" id="musicUploadBtn" type="button">上传音乐</button>
+    </div>
+    <div class="music-player">
+      <div class="item-name" id="musicNow">还没选歌</div>
+      <audio id="musicAudio" controls preload="metadata" style="width:100%;margin-top:10px"></audio>
+      <div class="feat-row">
+        <button class="btn" id="musicPrevBtn" type="button">上一首</button>
+        <button class="btn" id="musicNextBtn" type="button">下一首</button>
+        <button class="btn" id="musicShuffleBtn" type="button">随机：关</button>
+        <button class="btn" id="musicRepeatBtn" type="button">循环：关</button>
+      </div>
+    </div>
+    <div class="feat-row music-tools">
+      <input type="search" id="musicSearch" placeholder="搜歌名">
+      <select id="musicFilter" aria-label="音乐筛选">
+        <option value="all">全部</option><option value="fav">收藏</option><option value="recent">最近播放</option>
+      </select>
+      <select id="musicSleep" aria-label="睡眠定时">
+        <option value="0">睡眠定时关</option><option value="15">15 分钟后停</option>
+        <option value="30">30 分钟后停</option><option value="60">60 分钟后停</option>
+      </select>
+      <button class="btn" id="musicQueueBtn" type="button">播放队列</button>
+    </div>
+    <p class="status" id="musicStatus" role="status"></p>
+    <div id="musicQueue" class="transfer-list" hidden></div>
+    <div id="musicList" class="transfer-list"></div>
+  </section>
+
+  <section class="card feat-card" id="feat-game" hidden>
+    <h2 class="feat-title">游戏房</h2>
+    <p class="hint">建个房间把链接发朋友，一起你画我猜、转盘、投票。链接就是门票，别发给陌生人。房间 24 小时过期。</p>
+    <div class="feat-row">
+      <input type="text" id="gameName" placeholder="你的名字" maxlength="24">
+      <button class="btn primary" id="gameCreateBtn" type="button">建房间</button>
+    </div>
+    <div class="feat-row">
+      <input type="text" id="gameCode" placeholder="房间号（6 位）" maxlength="6">
+      <button class="btn" id="gameJoinBtn" type="button">加入</button>
+    </div>
+    <p class="status" id="gameStatus" role="status"></p>
+    <div id="gameRoom" hidden>
+      <div class="feat-row">
+        <span class="badge p2p" id="gameRoomCode"></span>
+        <button class="btn" id="gameCopyLinkBtn" type="button">复制房间链接</button>
+        <button class="btn primary" id="gameStartBtn" type="button">开始一轮</button>
+      </div>
+      <div class="drive-seg game-seg" id="gameSeg"><button type="button" class="active" data-game="draw">你画我猜</button><button type="button" data-game="wheel">转盘</button><button type="button" data-game="vote">投票</button></div>
+      <div class="game-panel" data-game-panel="draw"><p class="status" id="gameWordHint"></p>
+      <div id="gamePlayers" class="game-players"></div>
+      <canvas id="gameCanvas" width="720" height="480" class="game-canvas"></canvas>
+      <div class="feat-row">
+        <input type="color" id="gameColor" value="#1e293b" aria-label="画笔颜色">
+        <button class="btn" id="gameClearBtn" type="button">清屏</button>
+        <input type="text" id="gameGuess" placeholder="猜一个词…">
+        <button class="btn primary" id="gameGuessBtn" type="button">猜</button>
+      </div>
+      <div id="gameChat" class="game-chat"></div>
+      </div><div class="game-panel" data-game-panel="wheel" hidden><h3 class="feat-sub">幸运转盘</h3>
+      <div class="feat-row">
+        <input type="text" id="wheelOptions" placeholder="选项用空格分开，如 火锅 烧烤 面条">
+        <button class="btn primary" id="wheelBtn" type="button">转！</button>
+      </div>
+      <p class="status" id="wheelResult"></p>
+      </div><div class="game-panel" data-game-panel="vote" hidden><h3 class="feat-sub">投票</h3>
+      <div class="feat-row">
+        <input type="text" id="voteTitle" placeholder="投票题目">
+        <input type="text" id="voteOptions" placeholder="选项用空格分开">
+        <button class="btn primary" id="voteCreateBtn" type="button">发起投票</button>
+      </div>
+      <div id="voteBox"></div></div>
+    </div>
+  </section>
+
+  <section class="card feat-card" id="feat-ai" hidden>
+    <h2 class="feat-title">模型</h2>
+    <p class="hint">用你自己的 DeepSeek / Gemini key 聊天。key 存在这台服务器上（只有登录网盘才能设置/删除，页面上只显示打码），建议单独建一个 key 用，随时能删。不是秒回流式，答完一起显示。</p>
+    <div class="feat-row ai-topbar">
+      <select id="aiProvider" aria-label="选择模型厂商">
+        <option value="deepseek">DeepSeek</option>
+        <option value="gemini">Gemini</option>
+      </select>
+      <select id="aiModel" aria-label="选择模型"></select>
+      <input type="text" id="aiModelCustom" placeholder="自定义模型名" hidden>
+      <button class="btn ai-gear" id="aiGearBtn" type="button" aria-label="模型设置">设置</button>
+    </div>
+    <div id="aiSettings" hidden>
+    <div class="feat-row">
+      <input type="password" id="aiKey" placeholder="贴 API key（保存后只显示打码）" autocomplete="off">
+      <button class="btn" id="aiKeySaveBtn" type="button">保存 key</button>
+      <button class="btn" id="aiKeyDeleteBtn" type="button">删除 key</button>
+    </div>
+    <p class="status" id="aiKeyStatus" role="status"></p>
+    <div class="feat-row">
+      <button class="btn" id="aiBalanceBtn" type="button">查 DeepSeek 余额</button>
+      <button class="btn" id="aiClearBtn" type="button">清空对话</button>
+      <a class="btn ext-link" href="__EXT_LINK_URL__" target="_blank" rel="noopener" hidden>__EXT_LINK_LABEL__</a>
+    </div></div>
+    <div id="aiChat" class="ai-chat"></div>
+    <div class="feat-row ai-inputbar">
+      <textarea id="aiInput" rows="2" placeholder="问点什么…"></textarea>
+      <button class="btn primary" id="aiSendBtn" type="button">发送</button>
+    </div>
+    <p class="status" id="aiStatus" role="status"></p>
+  </section>
+
+  <section class="card feat-card" id="feat-vault" hidden>
+    <h2 class="feat-title">密码库</h2>
+    <p class="hint">主密码只在你手机/电脑本地用来加密解密，<b>不会发给服务器</b>；服务器上存的只是密文。主密码忘了谁也找不回来，务必记牢。需要先登录网盘。</p>
+    <div id="vaultLock">
+      <div class="feat-row">
+        <input type="password" id="vaultMaster" placeholder="主密码（至少 8 位）" autocomplete="current-password">
+        <button class="btn primary" id="vaultUnlockBtn" type="button">解锁</button>
+      </div>
+      <div class="feat-row" id="vaultConfirmRow" hidden>
+        <input type="password" id="vaultMaster2" placeholder="再输一次主密码确认" autocomplete="new-password">
+      </div>
+      <p class="hint" id="vaultLockHint">第一次用：输一个主密码点解锁，就建好空库了。</p>
+    </div>
+    <div id="vaultMain" hidden>
+      <div class="feat-row sticky-top">
+        <input type="search" id="vaultSearch" placeholder="搜网站/账号">
+        <button class="btn" id="vaultGenBtn" type="button">生成密码</button>
+        <button class="btn" id="vaultLockBtn" type="button">锁定</button>
+      </div>
+      <div class="vault-form">
+        <input type="text" id="vaultSite" placeholder="网站/应用，如 GitHub">
+        <input type="text" id="vaultUser" placeholder="账号">
+        <input type="text" id="vaultPass" placeholder="密码">
+        <input type="text" id="vaultNote" placeholder="备注（可空）">
+        <button class="btn primary" id="vaultAddBtn" type="button">保存这一条</button>
+      </div>
+      <div id="vaultList" class="transfer-list"></div>
+    </div>
+    <p class="status" id="vaultStatus" role="status"></p>
+  </section>
+
+  <section class="card feat-card" id="feat-status" hidden>
+    <h2 class="feat-title">状态监控</h2>
+    <p class="hint">服务器定时探活留言板和本站，绿点正常红点挂了。点「立即检查」马上探一次。</p>
+    <div class="feat-row">
+      <button class="btn primary" id="statusCheckBtn" type="button">立即检查</button>
+      <span class="status" id="statusUpdated"></span>
+    </div>
+    <div id="statusList" class="transfer-list"></div>
+    <p class="status" id="statusStatus" role="status"></p>
+  </section>
+
+</main>
+   </div>
+  <nav class="dock" id="appDock" aria-label="主导航">
+    <span class="dock-drop" id="dockDrop" aria-hidden="true"></span>
+    <button class="tab dock-item active" id="tabHome" type="button" data-title="首页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5M6.5 10v9h11v-9M10 19v-5h4v5"/></svg><span>首页</span></button>
+    <button class="tab dock-item" id="tabTransfer" type="button" data-title="传文件"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v13M7 4L3.5 7.5M7 4l3.5 3.5M17 20V7M17 20l3.5-3.5M17 20l-3.5-3.5"/></svg><span>传文件</span></button>
+    <button class="tab dock-item" id="tabDrive" type="button" data-title="网盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>网盘</span></button>
+    <button class="tab dock-item" data-feat="toolbox" type="button" data-title="工具箱"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 1 5.6-3.6l-3 3 1.4 2.8 3-1.2a4 4 0 0 1-5.3 4L7 21a2.1 2.1 0 0 1-3-3l9.2-9.2a4 4 0 0 1 1.3-2.3z"/></svg><span>工具箱</span></button>
+    <button class="tab dock-item" data-feat="ai" type="button" data-title="模型"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.7 4.6L18 9l-4.3 1.4L12 15l-1.7-4.6L6 9l4.3-1.4zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>模型</span></button>
+    <button class="dock-item" id="moreBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>更多</span></button>
+  </nav>
+  <div class="sheet-modal more-sheet" id="moreSheet">
+    <div class="sheet-modal-inner">
+      <div class="more-grab"></div>
+      <div class="more-head"><div class="more-title">更多功能</div><button type="button" class="more-close" id="moreCloseBtn" aria-label="关闭">✕</button></div>
+      <div class="more-grid">
+    <button class="tab more-item" data-feat="remote" type="button" data-title="远程下载"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16"/></svg><span>远程下载</span></button>
+        <button class="tab more-item" data-feat="clip" type="button" data-title="剪贴板"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 11h6M9 15h4"/></svg><span>剪贴板</span></button>
+        <button class="tab more-item" data-feat="album" type="button" data-title="相册"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m5 17 4.5-4 3 2.5L16 12l3 3"/></svg><span>相册</span></button>
+        <button class="tab more-item" data-feat="music" type="button" data-title="音乐"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg><span>音乐</span></button>
+        <button class="tab more-item" data-feat="vault" type="button" data-title="密码库"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4"/></svg><span>密码库</span></button>
+        <button class="tab more-item" data-feat="status" type="button" data-title="状态监控"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg><span>状态</span></button>
+        <button class="tab more-item" data-feat="game" type="button" data-title="游戏房"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="9" rx="4.5"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="16" cy="11.5" r=".6" fill="currentColor"/><circle cx="18.5" cy="14" r=".6" fill="currentColor"/></svg><span>游戏房</span></button>
+      </div>
+    </div>
+  </div>
+  </div>
+ </div>
+</div>
+<script src="/framework7-bundle.min.js?v=20261220j"></script>
+<script src="/send.js?v=20261220j"></script>
+<script src="/features.js?v=20261220j"></script>
+<script src="/app.js?v=20261220j"></script>
+<script src="/extras.js?v=20261220j"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# 运行时数据：网盘文件、密码哈希、API key、密码库密文，绝不入库
+data/
+*.log
+*.tmp
+.DS_Store

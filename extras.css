@@ -1,0 +1,32 @@
+/* 全都要扩展样式：蓝白玻璃，紧凑密度 */
+.album-tools,.music-tools{flex-wrap:wrap}
+.album-tools input[type=search],.music-tools input[type=search]{flex:1;min-width:120px}
+.album-chips{display:flex;gap:6px;overflow-x:auto;padding:6px 2px;scrollbar-width:none}
+.album-chips::-webkit-scrollbar{display:none}
+.album-chip{flex:0 0 auto;border:0;border-radius:999px;padding:5px 12px;font-size:12px;
+  background:rgba(0,122,255,.08);color:var(--ink,#1c1c1e);cursor:pointer}
+.album-chip.active{background:#007aff;color:#fff}
+.album-cell{position:relative}
+.album-cell img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:10px}
+.album-star{position:absolute;top:4px;right:4px;border:0;width:26px;height:26px;border-radius:50%;
+  background:rgba(0,0,0,.35);color:rgba(255,255,255,.75);font-size:14px;line-height:1;cursor:pointer;
+  display:flex;align-items:center;justify-content:center}
+.album-star.on{color:#ffd60a;background:rgba(0,0,0,.55)}
+.music-star{border:0;background:none;font-size:16px;color:#c7c7cc;cursor:pointer;padding:2px 4px}
+.music-star.on{color:#ffd60a}
+.vault-form{display:grid;gap:8px;margin:10px 0}
+.vault-form input{width:100%;box-sizing:border-box}
+.vault-secret{font-family:ui-monospace,monospace;word-break:break-all;
+  background:rgba(0,122,255,.07);border-radius:8px;padding:6px 8px;margin-top:6px}
+.status-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:3px;
+  background:#c7c7cc;vertical-align:middle}
+.status-dot.up{background:#34c759}
+.status-dot.down{background:#ff3b30}
+.status-dot.big{width:12px;height:12px;margin-right:8px}
+.status-history{margin:6px 0 2px;line-height:1}
+.b-status-dots{display:flex;align-items:center;gap:2px;min-height:18px}
+.b-status-dots .status-dot{width:10px;height:10px}
+@media (prefers-color-scheme:dark){
+  .album-chip{background:rgba(10,132,255,.16)}
+  .vault-secret{background:rgba(10,132,255,.14)}
+}
