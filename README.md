@@ -1,7 +1,17 @@
 # 祥盒子 XiangBox
 
-> 一个文件跑起来的个人小盒子：手机电脑互传、私人网盘、工具箱，全塞进一个 Perl 程序里。
-> A one-file personal box: phone↔PC file transfer, private drive and toolbox, all in a single Perl program.
+> 手机电脑快速互传文件、私人网盘、贴链接服务器帮你下载——一个文件跑起来的个人小盒子。
+> Fast phone↔PC file transfer, a private drive, and paste-a-link server downloads — in a single Perl program.
+
+**三大核心功能：**
+
+- **⚡ 双端快速传文件**：手机和电脑打开同一个网址自动配对，不用登录 QQ、不用扫码输配对码。
+  WebRTC 直连优先、失败自动走服务器中转并行传输，单文件最大 10GB、断点续传；
+  对方不在线时先存服务器，上线自动下载。
+- **☁️ 私人网盘**：密码保护，文件夹、搜索、分类、图片墙、多选打包 zip、分享链接、断点续传，
+  数据全在你自己的服务器上。
+- **⬇️ 链接远程下载**：把下载链接贴进来（比如 GitHub Release 的安装包直链），
+  服务器在后台先下好存进网盘，你再从网盘慢慢拉——不用在手机上守着下载进度。
 
 <!-- TODO: 截图放这里 / Screenshots go here: docs/screenshot-home.png, docs/screenshot-drive.png -->
 
